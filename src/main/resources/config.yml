@@ -1,0 +1,196 @@
+# X-Ray Detection Plugin Configuration
+# 配置文件版本，请勿修改
+config-version: "1.0.0"
+
+# 检测设置
+detection:
+  # 是否启用检测
+  enabled: true
+  
+  # 分析所需的最少挖矿事件数
+  min-events-for-analysis: 20
+  
+  # 分析间隔（秒）
+  analysis-interval: 30
+  
+  # 检测阈值设置
+  thresholds:
+    # 路径异常阈值 (0.0-1.0)
+    path-anomaly: 0.7
+    
+    # 效率异常阈值 (0.0-1.0)
+    efficiency-anomaly: 0.6
+    
+    # 时间异常阈值 (0.0-1.0)
+    time-anomaly: 0.5
+    
+    # 总体风险阈值 (0.0-1.0)
+    overall-risk: 0.65
+  
+  # 监控的矿物类型
+  monitored-ores:
+    - "DIAMOND_ORE"
+    - "DEEPSLATE_DIAMOND_ORE"
+    - "EMERALD_ORE"
+    - "DEEPSLATE_EMERALD_ORE"
+    - "GOLD_ORE"
+    - "DEEPSLATE_GOLD_ORE"
+    - "IRON_ORE"
+    - "DEEPSLATE_IRON_ORE"
+    - "ANCIENT_DEBRIS"
+    - "NETHER_QUARTZ_ORE"
+    - "LAPIS_ORE"
+    - "DEEPSLATE_LAPIS_ORE"
+    - "REDSTONE_ORE"
+    - "DEEPSLATE_REDSTONE_ORE"
+  
+  # 检测权重配置
+  weights:
+    # 路径分析权重
+    path: 0.4
+    
+    # 效率分析权重
+    efficiency: 0.4
+    
+    # 时间分析权重
+    time: 0.2
+  
+  # 高级检测参数 (针对X-ray优化)
+  advanced:
+    # 矿物发现率阈值 (降低以提高敏感度)
+    ore_ratio_threshold: 0.12
+    
+    # 路径直线度阈值 (降低以检测更多可疑路径)
+    path_straightness_threshold: 0.75
+    
+    # 矿物间最大合理距离 (格数)
+    max_reasonable_ore_distance: 8
+    
+    # 连续矿物发现的最大时间间隔 (毫秒)
+    max_ore_find_interval: 3000
+    
+    # 最少分析事件数 (降低以更快检测)
+    min_events_for_analysis: 15
+    
+    # 深度集中挖矿阈值 (在最佳深度挖矿的比例)
+    optimal_depth_ratio_threshold: 0.75
+
+# 处罚设置
+punishment:
+  # 处罚阈值 (0-100分制) - 已优化为更敏感的检测
+  thresholds:
+    # 警告阈值 (降低以更早发现可疑行为)
+    warning: 20.0
+    
+    # 限制阈值 (降低以更快响应)
+    restriction: 35.0
+    
+    # 严重限制阈值
+    severe_restriction: 50.0
+    
+    # 临时封禁阈值
+    temp_ban: 65.0
+    
+    # 永久封禁阈值
+    permanent_ban: 80.0
+  
+  # 处罚持续时间（秒）
+  durations:
+    # 挖矿限制持续时间（30分钟）
+    restriction: 1800
+    
+    # 严重限制持续时间（1小时）
+    severe-restriction: 3600
+    
+    # 临时封禁持续时间（24小时）
+    temp-ban: 86400
+  
+  # 处罚消息
+  messages:
+    warning: "&e[X-Ray检测] &c警告: 检测到异常挖矿行为，请注意您的挖矿方式！"
+    restriction: "&e[X-Ray检测] &c您的挖矿速度已被限制，原因: 疑似使用矿透"
+    ban: "&e[X-Ray检测] &c您已被临时封禁，原因: 使用矿透作弊"
+  
+  # 管理员通知设置
+  notify-admins: true
+  admin-notification-threshold: 0.7
+
+# 数据库设置
+database:
+  # 数据库类型 (H2/MYSQL)
+  type: "H2"
+  
+  # MySQL设置（当type为MYSQL时使用）
+  host: "localhost"
+  port: 3306
+  database: "xraydetection"
+  username: "root"
+  password: ""
+  
+  # 数据保留天数
+  data-retention-days: 7
+  
+  # 连接池设置
+  max-connections: 10
+  connection-timeout: 30000
+
+# 日志设置
+logging:
+  # 是否启用详细日志
+  verbose: false
+  
+  # 是否记录所有挖矿事件
+  log-all-mining: false
+  
+  # 是否记录检测结果
+  log-detections: true
+
+# 性能设置
+performance:
+  # 每个玩家最大缓存事件数
+  max-events-per-player: 1000
+  
+  # 异步处理线程数
+  async-threads: 4
+  
+  # 批处理大小
+  batch-size: 50
+
+# 白名单设置
+whitelist:
+  # 是否启用白名单
+  enabled: false
+  
+  # 白名单玩家（UUID或玩家名）
+  players: []
+  
+  # 白名单权限节点
+  permission: "xraydetection.bypass"
+
+# 世界设置
+worlds:
+  # 启用检测的世界
+  enabled-worlds:
+    - "world"
+    - "world_nether"
+    - "world_the_end"
+  
+  # 禁用检测的世界
+  disabled-worlds: []
+
+# 高级设置
+advanced:
+  # 动态阈值调整
+  dynamic-thresholds:
+    enabled: false
+    adjustment-factor: 0.1
+  
+  # 机器学习增强
+  machine-learning:
+    enabled: false
+    model-update-interval: 3600
+  
+  # 统计收集
+  statistics:
+    enabled: true
+    collection-interval: 300

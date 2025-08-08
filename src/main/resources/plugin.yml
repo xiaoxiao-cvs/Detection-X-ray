@@ -1,0 +1,35 @@
+name: XRayDetection
+version: 1.0.0
+main: com.xraydetection.XRayDetectionPlugin
+api-version: 1.20
+author: Github：Xiaoxiao-cvs 筱喵
+description: Advanced X-Ray Detection Plugin for Mohist Server
+website: https://github.com/xraydetection
+
+commands:
+  x-ray:
+    description: X-Ray detection management commands
+    usage: /x-ray <subcommand> [args]
+    permission: xraydetection.admin
+    aliases: [xray, xrd]
+
+permissions:
+  xraydetection.admin:
+    description: Access to all X-Ray detection commands
+    default: op
+  xraydetection.bypass:
+    description: Bypass X-Ray detection
+    default: "not op"
+  xraydetection.notify:
+    description: Receive X-Ray detection notifications
+    default: op
+  xraydetection.view:
+    description: View player statistics
+    default: op
+  xraydetection.debug:
+    description: Enable debug mode with detailed logging
+    default: op
+
+softdepend: [Vault, PlaceholderAPI]
+
+load: POSTWORLD

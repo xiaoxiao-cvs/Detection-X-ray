@@ -1,0 +1,65 @@
+X-Ray Detection Plugin - Release Information
+==========================================
+
+Version: 1.0.0
+Build Date: 2025-08-09 (修复版)
+Minecraft Version: 1.13+
+Java Version: 17+
+
+Features:
+- Multi-dimensional X-Ray detection algorithm
+- Intelligent risk scoring system
+- Automated punishment system
+- High-performance data storage (H2 Database)
+- Real-time monitoring and alerts
+- Comprehensive management tools
+- Debug mode with detailed logging
+- Configurable detection parameters
+- Progressive punishment system
+- Whitelist and bypass permissions
+
+Included Files:
+- XRayDetection-1.0.0.jar (Main plugin file)
+- config.yml (Default configuration)
+- README.md (Documentation)
+- INSTALL.md (Installation guide)
+- VERSION.txt (This file)
+
+Dependencies (Included):
+- Gson 2.10.1
+- H2 Database 2.2.224
+- Apache Commons Math3 3.6.1
+
+Compatibility:
+- Bukkit/Spigot/Paper servers
+- Minecraft 1.13 and above
+- Java 17 and above
+
+Checksum (SHA-256):
+[Generated during build process]
+
+修复记录 (v1.0.0):
+- 修复了插件在Mohist服务器上启动时的NullPointerException错误
+- 调整了组件初始化顺序，确保ConfigManager在LogManager之前初始化
+- 修复了H2数据库驱动加载问题，显式加载数据库驱动
+- 修复了数据库连接null异常，添加连接有效性检查和自动重连机制
+- 修复了H2数据库SQL语法错误，将索引创建从CREATE TABLE语句中分离
+- 新增createIndexes方法，统一管理所有索引的创建，提高查询性能
+- 优化了数据库操作的错误处理，提高了系统稳定性
+- 更新了插件作者信息为：Github：Xiaoxiao-cvs 筱喵
+- 现在完全兼容Mohist混合服务器核心
+
+=== 最新更新 (2025-08-09) ===
+【惩罚系统配置修复】
+- 问题: 配置文件中的惩罚阈值与代码中的阈值不匹配
+- 现象: 风险评分27.30未触发任何惩罚，用户使用X-ray挖掘大量钻石无反应
+- 原因: 配置文件使用0.0-1.0小数制，代码使用0-100整数制，且配置键名不匹配
+- 修复: 统一使用0-100分制，修正配置键名(severe_restriction, temp_ban, permanent_ban)
+- 调整: 警告阈值30.0，限制阈值50.0，严重限制65.0，临时封禁80.0，永久封禁95.0
+- 影响: 现在风险评分27.30将不触发惩罚(低于30.0警告阈值)，需要更高风险评分才会处罚
+
+Support:
+- GitHub: https://github.com/your-repo/xray-detection
+- 问题反馈: https://github.com/your-repo/xray-detection/issues
+- 文档: 请参阅 README.md 和 INSTALL.md
+For technical support and bug reports, please refer to the documentation.
